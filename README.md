@@ -50,11 +50,25 @@ The shared Linux build is about 210 MB for ffmpeg and ffprobe together against a
 because the two share one set of libraries. It runs on a plain x64 Linux with no FFmpeg of its own, as long as `bin/`
 and `lib/` keep their places beside each other.
 
+## Linux, FFmpeg 7.0.2 (release `linux-1`)
+
+John Van Sickle's static builds of FFmpeg 7.0.2, from <https://johnvansickle.com/ffmpeg/>
+(`ffmpeg-release-amd64-static.tar.xz` and `ffmpeg-release-arm64-static.tar.xz`), each archive unchanged and named here
+for its version. They match the MD5s the publisher lists beside them. These are smaller than the builds above (about
+80 MB per binary on x64), and they are what the tools that use them have always shipped.
+
+| File | What it holds | Licence | SHA-256 |
+| --- | --- | --- | --- |
+| `ffmpeg-7.0.2-amd64-static.tar.xz` | Linux x64, static: `ffmpeg`, `ffprobe` | GPL v3 or later | `abda8d77ce8309141f83ab8edf0596834087c52467f6badf376a6a2a4c87cf67` |
+| `ffmpeg-7.0.2-arm64-static.tar.xz` | Linux arm64, static: `ffmpeg`, `ffprobe` | GPL v3 or later | `f4149bb2b0784e30e99bdda85471c9b5930d3402014e934a5098b41d0f7201b1` |
+
 ## Source
 
 - **macOS:** FFmpeg's own source for both versions is attached to `macos-1`: `ffmpeg-9.0.tar.xz` and
   `ffmpeg-9.1.tar.xz`, as published at <https://ffmpeg.org/releases/>, with FFmpeg's signatures (`.asc`).
-- **Windows and Linux:** attached to `windows-1` and `linux-1`: `ffmpeg-ae9f4540cb6a549118aacef8361dc2f8da9d5f4a.tar.gz`,
+- **Linux, FFmpeg 7.0.2:** attached to `linux-1`: `ffmpeg-7.0.2.tar.xz`, as published at <https://ffmpeg.org/releases/>,
+  with FFmpeg's signature (`.asc`).
+- **Windows and Linux, main at ae9f4540cb:** attached to `windows-1` and `linux-1`: `ffmpeg-ae9f4540cb6a549118aacef8361dc2f8da9d5f4a.tar.gz`,
   FFmpeg's source at the commit these were built from (from <https://github.com/FFmpeg/FFmpeg>), and
   `FFmpeg-Builds-7f2a6b1050d302144de8366afa37a75e46f326aa.tar.gz`, BtbN's build scripts at the commit of that
   autobuild (from <https://github.com/BtbN/FFmpeg-Builds>), which name and fetch the exact version of every library
@@ -67,7 +81,7 @@ what it carries.
 ## Licences
 
 FFmpeg's core is LGPL v2.1 or later. Every build here is configured with `--enable-gpl`, which moves the whole binary to
-the GPL. The Intel macOS builds and all the Windows and Linux builds also carry `--enable-version3` and are **GPL v3 or
+the GPL. The Intel macOS builds and all the Windows and Linux builds (BtbN's and the 7.0.2 ones) also carry `--enable-version3` and are **GPL v3 or
 later**; the Apple silicon builds are **GPL v2 or later**. None is configured with `--enable-nonfree`. The configure
 line of each is in [CONFIGURE.md](CONFIGURE.md). The texts are in [licenses/](licenses/): `gpl-3.0.txt`, `gpl-2.0.txt`
 and FFmpeg's own `ffmpeg-license.txt`. This repository's own files are under the GPL v3 ([LICENSE](LICENSE)).
